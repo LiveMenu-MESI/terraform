@@ -1,0 +1,34 @@
+# Copia este archivo a terraform.tfvars y rellena los valores reales.
+# NUNCA subas terraform.tfvars al repositorio (está en .gitignore).
+
+project_id  = "mi-proyecto-gcp"
+region      = "us-central1"
+
+# Dominios (deben apuntar al IP del Load Balancer tras el despliegue)
+domain_frontend = "livemenu.naing.co"
+domain_api      = "api.livemenu.naing.co"
+domain_keycloak = "keycloak.livemenu.naing.co"
+
+# GitHub (para Workload Identity Federation en CI/CD)
+github_owner         = "mi-usuario-github"
+github_repo_backend  = "back-ms-auth"
+github_repo_frontend = "LiveMenu-front"
+
+# Cloud SQL tier
+db_tier = "db-g1-small"  # Cambiar a db-custom-2-4096 para producción real
+
+# Imágenes Docker — completar tras el primer push de CI/CD
+backend_image  = "us-central1-docker.pkg.dev/mi-proyecto-gcp/livemenu/backend:latest"
+frontend_image = "us-central1-docker.pkg.dev/mi-proyecto-gcp/livemenu/frontend:latest"
+keycloak_image = "us-central1-docker.pkg.dev/mi-proyecto-gcp/livemenu/keycloak:latest"
+
+# Rotación de secretos (primera rotación programada)
+secret_first_rotation_time = "2026-05-22T00:00:00Z"
+
+# SECRETOS SENSIBLES — nunca subir al repositorio
+postgres_admin_password      = "cambiar-por-password-seguro-1"
+db_app_password              = "cambiar-por-password-seguro-2"
+db_keycloak_password         = "cambiar-por-password-seguro-3"
+keycloak_admin_password      = "cambiar-por-password-seguro-4"
+oidc_client_secret           = "livemenu-backend-prod-secret"
+keycloak_admin_client_secret = "backend-admin-prod-secret"
